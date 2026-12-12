@@ -1,0 +1,55 @@
+# Vorschlag für eine Sektion im Dashboard „3D-Druck“ (Sections-View).
+# Platzhalter „chris“ in den Entity-IDs durch den Katalog-Benutzernamen ersetzen.
+# Liegt das Gerät in einem Bereich (z. B. Büro), steht dieser vor dem Namen: sensor.buro_druck_katalog_chris_…
+type: grid
+cards:
+  - type: heading
+    heading: Filament-Lager
+    icon: mdi:printer-3d-nozzle-outline
+  - type: tile
+    entity: sensor.druck_katalog_chris_lagerwert
+    name: Lagerwert
+  - type: tile
+    entity: sensor.druck_katalog_chris_restbestand
+    name: Restbestand
+  - type: tile
+    entity: sensor.druck_katalog_chris_filamente_fast_leer
+    name: Fast leer
+    icon: mdi:alert-circle-outline
+    color: orange
+  - type: tile
+    entity: sensor.druck_katalog_chris_niedrigster_bestand
+    name: Niedrigster Bestand
+  - type: markdown
+    title: Fast leer
+    content: >-
+      {% set l = state_attr('sensor.druck_katalog_chris_filamente_fast_leer','low_filaments') or [] %}
+      {% if l %}{% for f in l %}- **{{ f.name }}**: {{ f.remaining_g | int }} g ({{ f.percent }} %)
+      {% endfor %}{% else %}Alles ausreichend gefüllt.{% endif %}
+  - type: markdown
+    title: Nach Hersteller
+    content: >-
+      {% set b = state_attr('sensor.druck_katalog_chris_hersteller','brands') or {} %}
+      {% for name, g in b.items() | sort(attribute='1.grams', reverse=true) %}- **{{ name }}**: {{ g.grams | int }} g, {{ '%.2f' | format(g.value) }} € ({{ g.entries }} Sorten)
+      {% endfor %}
+  - type: markdown
+    title: Nach Material
+    content: >-
+      {% set m = state_attr('sensor.druck_katalog_chris_materialien','materials') or {} %}
+      {% for name, g in m.items() | sort(attribute='1.grams', reverse=true) %}- **{{ name }}**: {{ g.grams | int }} g
+      {% endfor %}
+  - type: heading
+    heading: Druckstatistik
+    icon: mdi:chart-box-outline
+  - type: tile
+    entity: sensor.druck_katalog_chris_drucke_letzte_30_tage
+    name: Drucke (30 Tage)
+  - type: tile
+    entity: sensor.druck_katalog_chris_erfolgsquote
+    name: Erfolgsquote
+  - type: tile
+    entity: sensor.druck_katalog_chris_druckzeit_gesamt
+    name: Druckzeit gesamt
+  - type: tile
+    entity: sensor.druck_katalog_chris_letzter_druck
+    name: Letzter Druck

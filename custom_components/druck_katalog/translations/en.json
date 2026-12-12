@@ -1,0 +1,57 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect Druck-Katalog",
+        "description": "Address of the Druck-Katalog and the credentials of the user whose data should be shown. One entry per user is possible.",
+        "data": { "url": "Address", "username": "Username", "password": "Password" }
+      },
+      "reauth_confirm": {
+        "title": "Sign in again",
+        "description": "The password for {username} is no longer accepted.",
+        "data": { "password": "Password" }
+      }
+    },
+    "error": {
+      "cannot_connect": "The Druck-Katalog is not reachable.",
+      "invalid_auth": "Wrong username or password.",
+      "invalid_url": "Invalid address.",
+      "locked_out": "Too many failed attempts: login is locked for 15 minutes.",
+      "password_change_required": "The password must be changed in the Druck-Katalog first."
+    },
+    "abort": {
+      "already_configured": "This user is already set up.",
+      "reauth_successful": "Signed in again."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Druck-Katalog options",
+        "data": { "low_stock_g": "\"Almost empty\" below (grams)", "scan_minutes": "Poll every (minutes)" }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "filaments": { "name": "Filaments" },
+      "spools": { "name": "Spools" },
+      "stock": { "name": "Remaining stock" },
+      "stock_value": { "name": "Stock value" },
+      "avg_price_kg": { "name": "Average price per kg" },
+      "low_stock": { "name": "Filaments almost empty" },
+      "empty": { "name": "Filaments empty" },
+      "lowest": { "name": "Lowest stock" },
+      "brands": { "name": "Brands" },
+      "materials": { "name": "Materials" },
+      "prints": { "name": "Prints" },
+      "prints_30d": { "name": "Prints last 30 days" },
+      "print_hours": { "name": "Total print time" },
+      "print_grams": { "name": "Total consumption" },
+      "success_rate": { "name": "Success rate" },
+      "last_print": { "name": "Last print" },
+      "printers": { "name": "Printers" },
+      "models": { "name": "Print files" }
+    }
+  }
+}

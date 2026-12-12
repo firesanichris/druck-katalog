@@ -1,0 +1,12 @@
+{
+  "domain": "druck_katalog",
+  "name": "Druck-Katalog",
+  "codeowners": ["@firesanichris"],
+  "config_flow": true,
+  "documentation": "https://github.com/firesanichris/druck-katalog",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/firesanichris/druck-katalog/issues",
+  "requirements": [],
+  "version": "1.0.1"
+}

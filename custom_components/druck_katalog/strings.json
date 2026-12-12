@@ -1,0 +1,66 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Druck-Katalog verbinden",
+        "description": "Adresse des Druck-Katalogs und Zugangsdaten des Benutzers, dessen Daten angezeigt werden sollen. Für jeden Benutzer kann ein eigener Eintrag angelegt werden.",
+        "data": {
+          "url": "Adresse",
+          "username": "Benutzername",
+          "password": "Passwort"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Neu anmelden",
+        "description": "Das Passwort für {username} wird nicht mehr akzeptiert.",
+        "data": {
+          "password": "Passwort"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Der Druck-Katalog ist nicht erreichbar.",
+      "invalid_auth": "Benutzername oder Passwort falsch.",
+      "invalid_url": "Ungültige Adresse.",
+      "locked_out": "Zu viele Fehlversuche: Der Katalog sperrt die Anmeldung für 15 Minuten.",
+      "password_change_required": "Das Passwort muss zuerst im Druck-Katalog geändert werden."
+    },
+    "abort": {
+      "already_configured": "Dieser Benutzer ist schon eingerichtet.",
+      "reauth_successful": "Neu angemeldet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Druck-Katalog Optionen",
+        "data": {
+          "low_stock_g": "„Fast leer“ unter (Gramm)",
+          "scan_minutes": "Abfrage alle (Minuten)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "filaments": { "name": "Filamente" },
+      "spools": { "name": "Spulen" },
+      "stock": { "name": "Restbestand" },
+      "stock_value": { "name": "Lagerwert" },
+      "avg_price_kg": { "name": "Durchschnittspreis je kg" },
+      "low_stock": { "name": "Filamente fast leer" },
+      "empty": { "name": "Filamente leer" },
+      "lowest": { "name": "Niedrigster Bestand" },
+      "brands": { "name": "Hersteller" },
+      "materials": { "name": "Materialien" },
+      "prints": { "name": "Drucke" },
+      "prints_30d": { "name": "Drucke letzte 30 Tage" },
+      "print_hours": { "name": "Druckzeit gesamt" },
+      "print_grams": { "name": "Verbrauch gesamt" },
+      "success_rate": { "name": "Erfolgsquote" },
+      "last_print": { "name": "Letzter Druck" },
+      "printers": { "name": "Drucker" },
+      "models": { "name": "Druckdateien" }
+    }
+  }
+}
