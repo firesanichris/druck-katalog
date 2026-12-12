@@ -8,7 +8,17 @@ und Material, Druckstatistik und mehr.
 > Die Integration braucht einen laufenden Druck-Katalog (Version 1.2 oder neuer, mit Benutzertrennung)
 > und ein Konto darin. Jeder Benutzer sieht nur seine eigenen Daten.
 
-## Installation über HACS
+## Installation über den Marketplace (Home Assistant 2026.11 und neuer)
+
+Seit 2026.11 ersetzt der eingebaute **Marketplace** HACS. Er steht unter Einstellungen → **Marketplace**.
+
+1. Einstellungen → Marketplace öffnen und den Hinweis zu Community-Projekten lesen und bestätigen (beim ersten Mal).
+2. Für eigene Repositories ein GitHub-Konto im Marketplace verbinden, dann **Add from link** wählen
+   und `https://github.com/firesanichris/druck-katalog` eintragen.
+3. „Druck-Katalog“ installieren und Home Assistant neu starten.
+4. Einstellungen → Geräte & Dienste → Integration hinzufügen → **Druck-Katalog**.
+
+## Installation über HACS (Home Assistant 2026.10 und älter)
 
 1. HACS öffnen → Menü (⋮) → **Benutzerdefinierte Repositories**.
 2. Repository `https://github.com/firesanichris/druck-katalog` eintragen, Kategorie **Integration**.
