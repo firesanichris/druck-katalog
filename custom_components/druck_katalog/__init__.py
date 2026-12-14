@@ -17,6 +17,7 @@ from .api import (
 )
 from .const import CONF_PASSWORD, CONF_URL, CONF_USERNAME
 from .coordinator import DruckKatalogCoordinator
+from .power_push import PowerPush, async_release
 
 PLATFORMS = [Platform.SENSOR]
 
@@ -43,6 +44,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: DruckKatalogConfigEntry)
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     entry.async_on_unload(entry.add_update_listener(_async_options_updated))
+    PowerPush(hass, entry, client).async_start()
     return True
 
 
@@ -52,3 +54,7 @@ async def _async_options_updated(hass: HomeAssistant, entry: DruckKatalogConfigE
 
 async def async_unload_entry(hass: HomeAssistant, entry: DruckKatalogConfigEntry) -> bool:
     return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
+
+
+async def async_remove_entry(hass: HomeAssistant, entry: DruckKatalogConfigEntry) -> None:
+    await async_release(hass, entry)

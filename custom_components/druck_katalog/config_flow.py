@@ -11,6 +11,13 @@ import voluptuous as vol
 from homeassistant.config_entries import ConfigEntry, ConfigFlow, ConfigFlowResult, OptionsFlow
 from homeassistant.core import callback
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers.selector import (
+    EntitySelector,
+    EntitySelectorConfig,
+    NumberSelector,
+    NumberSelectorConfig,
+    NumberSelectorMode,
+)
 
 from .api import (
     CannotConnect,
@@ -20,13 +27,19 @@ from .api import (
     PasswordChangeRequired,
 )
 from .const import (
+    CONF_BASE_LOAD_W,
     CONF_LOW_STOCK_G,
     CONF_PASSWORD,
+    CONF_POWER_ENTITY,
+    CONF_PRICE_ENTITY,
     CONF_SCAN_MINUTES,
+    CONF_STATUS_ENTITIES,
+    CONF_THRESHOLD_W,
     CONF_URL,
     CONF_USERNAME,
     DEFAULT_LOW_STOCK_G,
     DEFAULT_SCAN_MINUTES,
+    DEFAULT_THRESHOLD_W,
     DEFAULT_URL,
     DOMAIN,
 )
@@ -125,12 +138,17 @@ class DruckKatalogConfigFlow(ConfigFlow, domain=DOMAIN):
 
 
 class DruckKatalogOptionsFlow(OptionsFlow):
-    """Schwellwert für „fast leer“ und Abfrageintervall."""
+    """„Fast leer“, Abfrageintervall und die Entitäten für die Stromwerte."""
 
     async def async_step_init(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         if user_input is not None:
             return self.async_create_entry(data=user_input)
         opts = self.config_entry.options
+
+        # suggested_value statt default, damit man ein Feld auch wieder leeren kann
+        def optional(key: str, fallback: Any = None) -> vol.Optional:
+            return vol.Optional(key, description={"suggested_value": opts.get(key, fallback)})
+
         return self.async_show_form(
             step_id="init",
             data_schema=vol.Schema(
@@ -141,6 +159,25 @@ class DruckKatalogOptionsFlow(OptionsFlow):
                     vol.Required(
                         CONF_SCAN_MINUTES, default=opts.get(CONF_SCAN_MINUTES, DEFAULT_SCAN_MINUTES)
                     ): vol.All(vol.Coerce(int), vol.Range(min=1, max=60)),
+                    optional(CONF_PRICE_ENTITY): EntitySelector(
+                        EntitySelectorConfig(domain=["sensor", "input_number", "number"])
+                    ),
+                    optional(CONF_POWER_ENTITY): EntitySelector(
+                        EntitySelectorConfig(domain="sensor", device_class="power")
+                    ),
+                    optional(CONF_BASE_LOAD_W): NumberSelector(
+                        NumberSelectorConfig(
+                            min=0, max=5000, step=0.1, mode=NumberSelectorMode.BOX, unit_of_measurement="W"
+                        )
+                    ),
+                    optional(CONF_STATUS_ENTITIES): EntitySelector(
+                        EntitySelectorConfig(domain=["sensor", "binary_sensor"], multiple=True)
+                    ),
+                    optional(CONF_THRESHOLD_W, DEFAULT_THRESHOLD_W): NumberSelector(
+                        NumberSelectorConfig(
+                            min=0, max=5000, step=1, mode=NumberSelectorMode.BOX, unit_of_measurement="W"
+                        )
+                    ),
                 }
             ),
         )

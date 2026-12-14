@@ -32,8 +32,16 @@ class PasswordChangeRequired(DruckKatalogError):
     """Der Benutzer muss sein Passwort erst im Katalog ändern."""
 
 
+class NotSupported(DruckKatalogError):
+    """Der Katalog kennt die Route nicht (älter als 1.3)."""
+
+
+class Rejected(DruckKatalogError):
+    """Der Katalog hat die gesendeten Werte abgelehnt."""
+
+
 class DruckKatalogClient:
-    """Meldet sich an und liest die Daten des angemeldeten Benutzers."""
+    """Meldet sich an, liest die Daten des angemeldeten Benutzers und meldet Stromwerte."""
 
     def __init__(
         self,
@@ -93,6 +101,35 @@ class DruckKatalogClient:
                     raise CannotConnect(f"{path}: HTTP {resp.status}")
                 return await resp.json(content_type=None)
         except (aiohttp.ClientError, asyncio.TimeoutError) as err:
+            raise CannotConnect(str(err)) from err
+
+    async def async_send_power(self, payload: dict[str, Any], _retry: bool = True) -> Any:
+        """Strompreis/Watt an den Katalog senden (PUT /api/ha/power)."""
+        if self._token is None:
+            await self.async_login()
+        try:
+            async with self._session.put(
+                f"{self._url}/api/ha/power",
+                json=payload,
+                headers={**CSRF_HEADER, "Cookie": f"{SESSION_COOKIE}={self._token}"},
+                timeout=TIMEOUT,
+            ) as resp:
+                if resp.status == 401 and _retry:
+                    self._token = None
+                    return await self.async_send_power(payload, _retry=False)
+                if resp.status == 401:
+                    raise InvalidAuth
+                if resp.status == 403:
+                    raise PasswordChangeRequired
+                if resp.status == 404:
+                    raise NotSupported
+                if resp.status == 400:
+                    data = await resp.json(content_type=None)
+                    raise Rejected(data.get("error", "") if isinstance(data, dict) else "")
+                if resp.status >= 400:
+                    raise CannotConnect(f"/api/ha/power: HTTP {resp.status}")
+                return await resp.json(content_type=None)
+        except (aiohttp.ClientError, asyncio.TimeoutError, ValueError) as err:
             raise CannotConnect(str(err)) from err
 
     async def async_fetch_all(self) -> dict[str, Any]:
